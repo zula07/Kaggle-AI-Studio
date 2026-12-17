@@ -9,8 +9,12 @@
 #outputs{margin-top:14px}#search{font-size:12px}#preset{max-width:100%}
 #start{position:sticky;bottom:0;z-index:1;box-shadow:0 4px 12px #10162099}
 #config{width:100%;max-width:100%}aside{min-width:0}.tabs{gap:14px}
+#language{width:116px;font-weight:600;color:var(--mint);padding:8px 10px}
+#account{max-width:30%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#filter{min-width:0}#outputs{display:block}
+@media(max-width:980px){.tabs button{font-size:13px}.tabs{gap:9px}}
 </style>
-<header><svg width="34" height="36" viewBox="0 0 34 36"><path d="M2 10 17 2 32 10 17 18Z" fill="#5de2bc"/><path d="m2 17 15 8 15-8M2 24l15 8 15-8" stroke="#5de2bc" stroke-width="3.5" fill="none"/></svg><b>Kaggle AI Studio</b><span class="tag">0.2 PREVIEW</span><small class="right" id="account">Hesap bağlı değil</small></header>
+<header><svg width="34" height="36" viewBox="0 0 34 36"><path d="M2 10 17 2 32 10 17 18Z" fill="#5de2bc"/><path d="m2 17 15 8 15-8M2 24l15 8 15-8" stroke="#5de2bc" stroke-width="3.5" fill="none"/></svg><b>Kaggle AI Studio</b><span class="tag">0.3 PREVIEW</span><small class="right" id="account">Hesap bağlı değil</small><select id="language" aria-label="Dil / Language"><option value="tr">Türkçe</option><option value="en">English</option></select></header>
 <main><aside><fieldset id="config"><div class="row"><h2>Kaggle hesabı</h2><button class="link" id="settings">Token al ↗</button></div>
 <label for="key">API tokeni</label><div class="row"><input id="key" type="password" autocomplete="off" placeholder="KGAT_…"><button id="check" disabled>Doğrula</button></div>
 <div class="row"><label><input id="save" type="checkbox">Bu bilgisayarda hatırla</label><button hidden class="link" id="forget">Unut</button></div>
@@ -43,7 +47,12 @@
 <script>
 const $=id=>document.getElementById(id), post=(action,data={})=>window.ipc.postMessage(JSON.stringify({action,...data}))
 let busy=false,ready=false,saved=false,url='',active=false,sending=false
-let models=[],extra=[]
+let models=[],extra=[],currentState='Başlatılıyor',booted=false,stopping=false
+/* LANGUAGE_DATA */
+$('language').onchange=()=>{
+ changeLanguage($('language').value)
+ post('language',{value:lang})
+}
 const selected=()=>models.find(m=>m.repo===$('preset').value)
 const mode=()=>$('kind').value
 function config(){
@@ -54,7 +63,7 @@ function fill(want){
  const text=mode()==='text', q=$('filter').value.trim().toLowerCase()
  const list=models.filter(m=>m.kind===mode()&&m.repo.toLowerCase().includes(q))
  $('search').hidden=!text
- $('count').textContent='Model · '+list.length+' hazır seçenek'
+ $('count').dataset.total=list.length
  const select=$('preset');select.replaceChildren()
  for(const m of list)select.add(new Option(m.repo,m.repo))
  if(text){
@@ -65,12 +74,20 @@ function fill(want){
  if(!select.options.length)select.add(new Option('Sonuç bulunamadı',''))
  setup()
 }
+function renderTask(){
+ const text=mode()==='text'
+ const n=$('count').dataset.total||0
+ $('count').textContent='Model · '+n+(lang==='en'?' presets':' hazır seçenek')
+ const empty=[...$('preset').options].find(o=>!o.value)
+ if(empty)empty.textContent=t(text?'Özel Hugging Face modeli':'Sonuç bulunamadı')
+ $('task').textContent=mode()==='video'?t('Metinden video')+' · MP4':t('Metinden görsel')+' · PNG'
+ $('info').textContent=t(text?'Özel Kaggle çalışması en fazla 2 saat kota kullanır. İstekler geçici Cloudflare tünelinden şifreli iletilir ve Kaggle’da işlenir.':'Tek seferlik GPU işi en fazla 2 saat kota kullanır. Çıktı tamamlanınca bilgisayara indirilir.')
+}
 function setup(){
  const m=selected(),video=mode()==='video',text=mode()==='text'
  $('textOpts').hidden=!text;$('ct').hidden=$('claude').hidden=!text
  $('mt').hidden=text;$('duration').hidden=!video
- $('task').textContent=video?'Metinden video · MP4':'Metinden görsel · PNG'
- $('info').textContent=text?'Özel Kaggle çalışması en fazla 2 saat kota kullanır. İstekler geçici Cloudflare tünelinden şifreli iletilir ve Kaggle’da işlenir.':'Tek seferlik GPU işi en fazla 2 saat kota kullanır. Çıktı tamamlanınca bilgisayara indirilir.'
+ renderTask()
  for(const o of $('acc').options)o.disabled=!text&&o.value.startsWith('Tpu')
  if(!text&&$('acc').value.startsWith('Tpu'))$('acc').value='NvidiaTeslaT4'
  const resolutions={WanPipeline:['576x320','832x480','480x832'],CogVideoXPipeline:['720x480'],LTXPipeline:['512x320','768x512']}
@@ -87,43 +104,47 @@ function setup(){
 function summary(){
  const c=config(),m=selected(),text=mode()==='text'
  $('custom').hidden=!!m||!text
- $('title').textContent=c.repo.split('/').pop()||'Özel model'
- $('ctx').textContent=text?c.context/1024+'K token':mode()==='video'?'MP4 · '+c.frames+' kare':'PNG · '+c.size
+ $('title').textContent=c.repo.split('/').pop()||t('Özel model')
+ $('ctx').textContent=text?c.context/1024+(lang==='en'?'K tokens':'K token'):mode()==='video'?'MP4 · '+c.frames+(lang==='en'?' frames':' kare'):'PNG · '+c.size
  $('device').textContent=$('acc').selectedOptions[0].text
- let note=text?(m?'Model sınırı '+m.cap.toLocaleString('tr-TR')+' token.':'Özel model. Bağlam sınırı ve uyumluluk doğrulanmadı.'):'Deneysel · Tek GPU ve CPU belleği kullanılır.'
- if(text&&m?.yarn&&c.context>32768)note+=' YaRN etkin.'
- if(text&&c.context>=65536)note+=' Uzun bağlam daha fazla bellek gerektirir.'
- if(c.acc.startsWith('Nvidia')&&/(?:1[4-9]|[2-9][0-9])B/i.test(c.repo))note+=' Tam ağırlıklar bu GPU belleğine sığmayabilir.'
- if(/Wan2.2/.test(c.repo))note+=' 5B için L4 önerilir. Bellek yetersiz kalabilir.'
- $('hint').textContent=note;$('hint').className=note.includes('belle')?'warn':''
+ let note=text?(m?(lang==='en'?'Model limit '+m.cap.toLocaleString(locale())+' tokens.':'Model sınırı '+m.cap.toLocaleString(locale())+' token.'):t('Özel model. Bağlam sınırı ve uyumluluk doğrulanmadı.')):t('Deneysel · Tek GPU ve CPU belleği kullanılır.')
+ if(text&&m?.yarn&&c.context>32768)note+=t(' YaRN etkin.')
+ if(text&&c.context>=65536)note+=t(' Uzun bağlam daha fazla bellek gerektirir.')
+ if(c.acc.startsWith('Nvidia')&&/(?:1[4-9]|[2-9][0-9])B/i.test(c.repo))note+=t(' Tam ağırlıklar bu GPU belleğine sığmayabilir.')
+ if(/Wan2.2/.test(c.repo))note+=t(' 5B için L4 önerilir. Bellek yetersiz kalabilir.')
+ $('hint').textContent=note;$('hint').className=/belle|memory/i.test(note)?'warn':''
 }
 function log(s,style=''){
- const d=document.createElement('div'),t=document.createElement('time')
- t.textContent=new Date().toLocaleTimeString('tr-TR')
- d.className=style;d.append(t,s);$('logs').append(d)
+ const d=document.createElement('div'),stamp=document.createElement('time'),entry=document.createElement('span')
+ stamp.dateTime=new Date().toISOString()
+ stamp.textContent=new Date(stamp.dateTime).toLocaleTimeString(locale())
+ entry.dataset.message=s
+ entry.textContent=message(s)
+ d.className=style;d.append(stamp,entry);$('logs').append(d)
  if($('logs').children.length>500)$('logs').firstChild.remove()
  $('logs').scrollTop=$('logs').scrollHeight
 }
-function state(s){$('status').textContent='●　'+s}
+function state(s){currentState=s;$('status').textContent='●　'+message(s)}
 function tab(chat){
  $('studio').hidden=chat!=='media';$('mt').classList.toggle('on',chat==='media');$('chat').hidden=chat!==true;$('logs').hidden=!!chat
  $('ct').classList.toggle('on',chat===true);$('lt').classList.toggle('on',!chat)
  if(chat&&ready)$('prompt').focus()
 }
 function bubble(s,cls=''){
- const p=document.createElement('p');p.className=cls;p.textContent=s
+ const p=document.createElement('p');p.className=cls;if(cls==='bad'){p.dataset.message=s;p.textContent=message(s)}else p.textContent=s
  $('messages').append(p);$('messages').scrollTop=$('messages').scrollHeight
 }
 function controls(){
  $('config').disabled=$('params').disabled=busy
- $('start').disabled=busy&&!active
+ $('start').disabled=!booted||stopping||(busy&&!active)
  $('start').classList.toggle('halt',active)
- $('start').textContent=active?(ready?'■　Oturumu durdur':'■　Beklemeyi bırak'):mode()==='text'?'▶　Oturumu başlat':mode()==='video'?'▶　Video üret':'▶　Görsel üret'
+ $('start').textContent=t(active?(ready?'■　Oturumu durdur':'■　Beklemeyi bırak'):mode()==='text'?'▶　Oturumu başlat':mode()==='video'?'▶　Video üret':'▶　Görsel üret')
  $('prompt').disabled=$('claude').disabled=!ready
  $('send').disabled=!ready||sending
 }
 function receive([kind,s]){
  switch(kind){
+ case 'language':changeLanguage(s);break
  case 'catalog':models=JSON.parse(s);fill('Qwen/Qwen2.5-1.5B-Instruct');break
  case 'results':extra=JSON.parse(s);$('search').disabled=false;if(!busy&&mode()==='text'){fill(extra[0]);log(extra.length+' çevrimiçi sonuç. Uyumluluk doğrulanmadı.')}break
  case 'sessions':url='https://www.kaggle.com/code';$('ref').hidden=false;break
@@ -135,26 +156,26 @@ function receive([kind,s]){
   for(const id of ['acc','repo','parser','context','limit'])if(c[id])$(id).value=c[id]
   $('auto').checked=!!c.auto;fill(models.some(m=>m.repo===c.repo)?c.repo:'');break
  }
- case 'boot':state('Beklemede');$('check').disabled=false;controls();log('Yerel istemci hazır.','good');log('İlk deneme için küçük bir model seçin. GPU ve TPU erişimi hesabınıza bağlıdır.');post('smoke');break
- case 'saved':saved=s==='yes';$('forget').hidden=!saved;$('save').checked=saved;$('key').placeholder=saved?'Kayıtlı token':'KGAT_…';if(saved)$('key').value='';break
+ case 'boot':booted=true;state('Beklemede');$('check').disabled=false;controls();log('Yerel istemci hazır.','good');log('İlk deneme için küçük bir model seçin. GPU ve TPU erişimi hesabınıza bağlıdır.');post('smoke');break
+ case 'saved':saved=s==='yes';$('forget').hidden=!saved;$('save').checked=saved;$('key').placeholder=saved?t('Kayıtlı token'):'KGAT_…';if(saved)$('key').value='';break
  case 'account':$('account').textContent='@'+s;log('Kaggle hesabı doğrulandı.','good');break
- case 'gpu':case 'tpu':$(kind).textContent=s;break
+ case 'gpu':case 'tpu':usage(kind,s);break
  case 'state':state(s);log(s);break
  case 'ref':url=s;$('ref').hidden=false;log(s);break
  case 'error':log(s,'bad');state('Hata');tab(false);break
  case 'log':log(s);break
  case 'ready':ready=true;controls();state('Model hazır');log('Uçtan uca yanıt doğrulandı.','good');tab(true);break
  case 'reply':case 'chatError':sending=false;bubble(s,kind==='reply'?'':'bad');controls();break
- case 'done':if(active&&url)log('Kota için Kaggle sayfasında oturumun bittiğini kontrol edin.');busy=active=ready=sending=false;controls();if(!/Hata|Çıktı hazır/.test($('status').textContent))state('Beklemede');break
+ case 'done':if(active&&url)log('Kota için Kaggle sayfasında oturumun bittiğini kontrol edin.');busy=active=ready=sending=stopping=false;controls();if(!['Hata','Çıktı hazır'].includes(currentState))state('Beklemede');break
  }
 }
 function begin(action){
  if(active){
-  if(!ready&&!confirm('Yerel izleme duracak. Kaggle çalışması devam edebilir. Kaggle sayfasından ayrıca durdurun.'))return
-  post('stop');$('start').disabled=true;state('Durduruluyor');if(!ready&&url)post('open',{url});return
+  if(!ready&&!confirm(t('Yerel izleme duracak. Kaggle çalışması devam edebilir. Kaggle sayfasından ayrıca durdurun.')))return
+  post('stop');stopping=true;$('start').disabled=true;state('Durduruluyor');if(!ready&&url)post('open',{url});return
  }
  const c=config()
- if(action==='start'&&mode()!=='text'&&(!selected()||!c.prompt.trim())){tab('media');$('positive').focus();$('positive').placeholder='Önce bir model seçin ve üretim komutu girin.';return}
+ if(action==='start'&&mode()!=='text'&&(!selected()||!c.prompt.trim())){tab('media');$('positive').focus();$('positive').placeholder=t('Önce bir model seçin ve üretim komutu girin.');return}
  if(!c.token&&!saved){log('Kaggle tokeninizi girin.','bad');tab(false);$('key').focus();return}
  active=action==='start';busy=true;controls();tab(false)
  if(active){
@@ -164,7 +185,7 @@ function begin(action){
  post(action,c)
 }
 function requestClose(){
- if(!busy||confirm('Oturumu kapatmak istiyor musunuz? Kaggle üzerinde çalışmanın durduğunu ayrıca kontrol edin.')){
+ if(!busy||confirm(t('Oturumu kapatmak istiyor musunuz? Kaggle üzerinde çalışmanın durduğunu ayrıca kontrol edin.'))){
   if(active&&!ready&&url)post('open',{url})
   post('exit')
  }
@@ -179,7 +200,7 @@ $('params').oninput=$('config').oninput=summary
 $('settings').onclick=()=>post('open',{url:'https://www.kaggle.com/settings/api'})
 $('ref').onclick=()=>post('open',{url})
 $('check').onclick=()=>begin('check');$('start').onclick=()=>begin('start')
-$('forget').onclick=()=>{post('forget');$('key').value='';$('account').textContent='Hesap bağlı değil'}
+$('forget').onclick=()=>{post('forget');$('key').value='';$('account').textContent=t('Hesap bağlı değil')}
 $('claude').onclick=()=>post('claude')
 $('lt').onclick=()=>tab(false);$('ct').onclick=()=>tab(true)
 $('clear').onclick=()=>{if(!$('studio').hidden&&!busy)$('positive').value='';else if($('chat').hidden)$('logs').replaceChildren();else if(!sending){$('messages').replaceChildren();post('clear')}}
@@ -188,18 +209,38 @@ $('prompt').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$(
 function smokeCatalog(){
  function expect(ok){if(!ok)throw new Error('Catalog test failed')}
  expect(models.length>=90)
+ changeLanguage('en')
+ expect($('check').textContent==='Verify' && $('save').nextSibling.data==='Remember on this PC')
+ expect($('kind').options[1].text==='Text to video' && $('filter').placeholder==='Search models…')
+ expect(message('Kaggle tokeni doğrulanamadı.')==='Could not verify your Kaggle token.')
+ expect(message('Sırada')==='Queued' && $('ct').textContent==='Chat')
+ log('Kaggle hesabı doğrulandı.')
+ bubble('Hata','mine')
+ $('system').value='Test Türkçe'
+ $('prompt').value='Sohbet'
+ changeLanguage('tr')
+ expect($('logs').lastChild.textContent.includes('Kaggle hesabı doğrulandı.'))
+ expect($('system').value==='Test Türkçe' && $('prompt').value==='Sohbet')
+ expect($('check').textContent==='Doğrula' && $('ct').textContent==='Sohbet')
  $('kind').value='video';fill('Wan-AI/Wan2.2-TI2V-5B-Diffusers')
  expect(! $('studio').hidden&&config().size==='576x320'&&config().frames===17&&config().repo.includes('2.2'))
+ $('steps').value=37
+ $('positive').value='Özel model'
+ changeLanguage('en')
+ expect($('task').textContent==='Text to video · MP4'&&$('steps').value==='37')
+ expect($('positive').value==='Özel model'&&$('messages').lastChild.textContent==='Hata')
+ expect($('start').textContent.includes('Generate video')&&config().repo.includes('2.2'))
  $('kind').value='image';fill()
  expect(config().size==='512x512')
  $('kind').value='text';fill('Qwen/Qwen3-4B-Instruct-2507')
  for(const n of [65536,131072]){
   $('context').value=n
+  changeLanguage(n===65536?'tr':'en')
   expect(!$('context').selectedOptions[0].disabled&&config().context===n)
  }
  fill('Qwen/Qwen2.5-1.5B-Instruct')
  expect(config().context===32768)
  post('exit')
 }
-summary();post('loaded')
+changeLanguage('tr');post('loaded')
 </script></html>

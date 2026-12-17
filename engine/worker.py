@@ -279,6 +279,12 @@ def run(c):
 def main():
     global current, stop
     home.mkdir(exist_ok=True)
+    language_file=home/"language.txt"
+    try:
+        preferred=language_file.read_text("ascii").strip()
+    except (OSError, UnicodeError):
+        preferred="tr"
+    emit("language",preferred if preferred in ("tr","en") else "tr")
     emit("saved","yes" if vault.exists() else "no")
     emit("catalog",json.dumps(list(CATALOG.values())))
     prefs=home/"settings.json"
@@ -290,7 +296,13 @@ def main():
     for line in sys.stdin:
         c=json.loads(line)
         action=c["action"]
-        if action=="search":
+        if action=="language":
+            if c.get("value") in ("tr","en"):
+                try:
+                    language_file.write_text(c["value"],encoding="ascii")
+                except OSError:
+                    emit("log","Dil tercihi kaydedilemedi.")
+        elif action=="search":
             background(search_models,c["query"].strip())
         elif action=="outputs":
             folder=home/"Outputs"

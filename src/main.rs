@@ -37,7 +37,9 @@ fn main() {
         .unwrap();
     let ipc = el.create_proxy();
     let view = WebViewBuilder::new()
-        .with_html(include_str!("index.html"))
+        .with_html(
+            include_str!("index.html").replace("/* LANGUAGE_DATA */", include_str!("language.js")),
+        )
         .with_devtools(false)
         .with_navigation_handler(|u| u == "about:blank" || u.starts_with("data:text/html"))
         .with_new_window_req_handler(|_, _| NewWindowResponse::Deny)
@@ -124,8 +126,8 @@ fn main() {
                         let _ = view.evaluate_script("try{smokeCatalog()}catch(e){post('failed')}");
                     }
                     "failed" if smoke => std::process::exit(2),
-                    "outputs" | "search" | "check" | "start" | "stop" | "forget" | "chat"
-                    | "clear" | "claude" => {
+                    "language" | "outputs" | "search" | "check" | "start" | "stop" | "forget"
+                    | "chat" | "clear" | "claude" => {
                         if let Some(pipe) = input.as_mut() {
                             let _ = writeln!(pipe, "{}", obj);
                         }

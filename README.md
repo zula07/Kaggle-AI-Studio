@@ -1,9 +1,15 @@
 # Kaggle AI Studio
 
-A Windows desktop app for starting private Kaggle GPU and TPU jobs, chatting with a model optionally connecting Claude Code, and submitting text-to-video or text-to-image jobs. The Turkish interface includes hardware selection, model settings, usage statistics and live logs.
+A Windows desktop app for starting private Kaggle GPU and TPU jobs, chatting with a model, optionally connecting Claude Code, and submitting text-to-video or text-to-image jobs. The Turkish and English interface includes hardware selection, model settings, usage statistics and live logs.
 
 **Experimental preview · Windows x64 · MIT**
 This is an independent project. It is unaffiliated with Kaggle, Anthropic, Alibaba or Cloudflare.
+
+## Interface language / Arayüz dili
+
+**English** · Select **English** in the top-right menu. The interface switches immediately, including Studio status messages and validation errors. The app remembers your choice for the next launch. Switching languages keeps your session, inputs and model settings intact. Your prompts, model replies and external service messages keep their original language.
+
+**Türkçe** · Sağ üstteki menüden **Türkçe** veya **English** seçin. Arayüz, uygulama durumları ve doğrulama hataları anında seçtiğiniz dilde görünür. İlk açılışta Türkçe kullanılır. Uygulama dil tercihinizi hatırlar. Dil değişikliği oturumu, model ayarlarını, yazdığınız metinleri ve model yanıtlarını değiştirmez.
 
 ## What works today
 
@@ -19,7 +25,7 @@ Local tests cover job generation, secret exclusion from uploaded scripts, Window
 
 1. Get `KaggleAIStudio.exe` from a trusted release or build it below. This preview is unsigned. Windows needs the [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/).
 2. In [Kaggle settings](https://www.kaggle.com/settings/api), generate an API token beginning with `KGAT_`. Your account needs internet access, accelerator access and available quota. Complete any required Kaggle verification.
-3. Open the EXE, paste the token into **API tokeni** and choose **Doğrula** (verify). Enable **Bu bilgisayarda hatırla** to save it for this Windows user. **Unut** removes the saved copy.
+3. Open the EXE, paste the token into **API tokeni** and choose **Doğrula** (Verify). Enable **Bu bilgisayarda hatırla** (Remember on this PC) to save it for this Windows user. **Unut** (Forget) removes the saved copy.
 4. Start with a small public model such as `Qwen/Qwen2.5-1.5B-Instruct`. Select an available accelerator and click **Oturumu başlat** (start session). Studio handles the upload and remote dependency installation. Later starts can reuse the saved settings.
 5. Follow **Canlı günlük** (live log). **Sırada** means the job is queued. Wait for **Model hazır** before using **Sohbet** (chat). Press Enter to send and Shift+Enter for a new line.
 6. To finish, click **Oturumu durdur** and check the linked Kaggle page. **Beklemeyi bırak** stops local monitoring during setup. Cancel the remote job on Kaggle if it is still queued or running.
@@ -63,7 +69,7 @@ Chat / Claude Code -> loopback gateway      <-->  encrypted bridge -> vLLM
 - The chat script receives launch parameters and an ephemeral public key. It installs uv and vLLM or vllm-tpu, downloads weights and checks the accelerator. Remote dependencies are resolved at runtime and may change.
 - A temporary Cloudflare Quick Tunnel carries encrypted requests to a restricted bridge. The remote script checks the cloudflared binary against the SHA-256 digest from its GitHub release. X25519, HKDF and Fernet protect payloads. The model endpoint binds to loopback. This design has not been independently audited.
 - Kaggle processes prompts in plaintext. Third parties can observe connection metadata. Avoid sensitive data, inspect the source and follow provider terms and model licenses. Network restrictions may block tunnels. Studio does not bypass those restrictions.
-- Non-secret configuration and optional DPAPI-protected credentials live under `%LOCALAPPDATA%\KaggleAIStudio`. Other processes running as your Windows user may be able to decrypt saved credentials. Studio keeps chat history in memory. External clients and providers have their own retention policies.
+- The language preference (`language.txt`), non-secret configuration and optional DPAPI-protected credentials live under `%LOCALAPPDATA%\KaggleAIStudio`. Other processes running as your Windows user may be able to decrypt saved credentials. Studio keeps chat history in memory. External clients and providers have their own retention policies.
 
 ## Build and test
 
@@ -75,7 +81,7 @@ Use Windows x64 with Visual Studio C++ Build Tools, a Windows SDK, stable Rust M
 Start-Process .\dist\KaggleAIStudio.exe -ArgumentList '--smoke' -Wait -PassThru
 ```
 
-The build installs pinned Python packages in a virtual environment, freezes the worker with PyInstaller and embeds it in the Rust executable. Distribute **dist/KaggleAIStudio.exe**. The smoke test starts a hidden window and exits after the worker and UI exchange startup messages and check the media and long-context controls. It requires no token or accelerator quota.
+The build installs pinned Python packages in a virtual environment, freezes the worker with PyInstaller and embeds it in the Rust executable. Distribute **dist/KaggleAIStudio.exe**. The smoke test starts a hidden window and exits after the worker and UI exchange startup messages and check switching between Turkish and English, preserving inputs, media settings and long-context controls. It requires no token or accelerator quota.
 
 ## Troubleshooting
 
