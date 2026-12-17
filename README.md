@@ -5,6 +5,17 @@ A Windows desktop app for starting private Kaggle GPU and TPU jobs, chatting wit
 **Experimental preview · Windows x64 · MIT**
 This is an independent project. It is unaffiliated with Kaggle, Anthropic, Alibaba or Cloudflare.
 
+[**Download Kaggle AI Studio v0.3.0 for Windows x64**](https://github.com/zula07/Kaggle-AI-Studio/releases/download/v0.3.0/KaggleAIStudio-0.3.exe) · [Release notes](https://github.com/zula07/Kaggle-AI-Studio/releases/tag/v0.3.0)
+
+![Kaggle AI Studio in English showing Wan 2.2 text-to-video settings on an NVIDIA L4](docs/images/studio-en.jpg)
+
+<details>
+<summary>Türkçe arayüzü göster</summary>
+
+![Kaggle AI Studio Türkçe arayüzünde Wan 2.2 video üretim ayarları](docs/images/studio-tr.jpg)
+
+</details>
+
 ## Interface language / Arayüz dili
 
 **English** · Select **English** in the top-right menu. The interface switches immediately, including Studio status messages and validation errors. The app remembers your choice for the next launch. Switching languages keeps your session, inputs and model settings intact. Your prompts, model replies and external service messages keep their original language.
