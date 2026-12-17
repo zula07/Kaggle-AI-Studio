@@ -1,0 +1,680 @@
+[
+  {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+    "kind": "text",
+    "arch": "Qwen2ForCausalLM",
+    "cap": 32768,
+    "yarn": false,
+    "parser": "hermes"
+  },
+  {
+    "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+    "kind": "text",
+    "arch": "Qwen2ForCausalLM",
+    "cap": 32768,
+    "yarn": false,
+    "parser": "hermes"
+  },
+  {
+    "repo": "Qwen/Qwen2.5-3B-Instruct",
+    "kind": "text",
+    "arch": "Qwen2ForCausalLM",
+    "cap": 32768,
+    "yarn": false,
+    "parser": "hermes"
+  },
+  {
+    "repo": "Qwen/Qwen2.5-7B-Instruct",
+    "kind": "text",
+    "arch": "Qwen2ForCausalLM",
+    "cap": 32768,
+    "yarn": true,
+    "parser": "hermes"
+  },
+  {
+    "repo": "Qwen/Qwen2.5-14B-Instruct",
+    "kind": "text",
+    "arch": "Qwen2ForCausalLM",
+    "cap": 32768,
+    "yarn": true,
+    "parser": "hermes"
+  },
+  {
+    "repo": "Qwen/Qwen2.5-32B-Instruct",
+    "kind": "text",
+    "arch": "Qwen2ForCausalLM",
+    "cap": 32768,
+    "yarn": true,
+    "parser": "hermes"
+  },
+  {
+    "repo": "Qwen/Qwen2.5-Coder-0.5B-Instruct",
+    "kind": "text",
+    "arch": "Qwen2ForCausalLM",
+    "cap": 32768,
+    "yarn": false,
+    "parser": "hermes"
+  },
+  {
+    "repo": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+    "kind": "text",
+    "arch": "Qwen2ForCausalLM",
+    "cap": 32768,
+    "yarn": false,
+    "parser": "hermes"
+  },
+  {
+    "repo": "Qwen/Qwen2.5-Coder-3B-Instruct",
+    "kind": "text",
+    "arch": "Qwen2ForCausalLM",
+    "cap": 32768,
+    "yarn": false,
+    "parser": "hermes"
+  },
+  {
+    "repo": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "kind": "text",
+    "arch": "Qwen2ForCausalLM",
+    "cap": 32768,
+    "yarn": true,
+    "parser": "hermes"
+  },
+  {
+    "repo": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "kind": "text",
+    "arch": "Qwen2ForCausalLM",
+    "cap": 32768,
+    "yarn": true,
+    "parser": "hermes"
+  },
+  {
+    "repo": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "kind": "text",
+    "arch": "Qwen2ForCausalLM",
+    "cap": 32768,
+    "yarn": true,
+    "parser": "hermes"
+  },
+  {
+    "repo": "Qwen/Qwen3-0.6B",
+    "kind": "text",
+    "arch": "Qwen3ForCausalLM",
+    "cap": 40960,
+    "yarn": true,
+    "parser": "hermes"
+  },
+  {
+    "repo": "Qwen/Qwen3-1.7B",
+    "kind": "text",
+    "arch": "Qwen3ForCausalLM",
+    "cap": 40960,
+    "yarn": true,
+    "parser": "hermes"
+  },
+  {
+    "repo": "Qwen/Qwen3-4B",
+    "kind": "text",
+    "arch": "Qwen3ForCausalLM",
+    "cap": 40960,
+    "yarn": true,
+    "parser": "hermes"
+  },
+  {
+    "repo": "Qwen/Qwen3-8B",
+    "kind": "text",
+    "arch": "Qwen3ForCausalLM",
+    "cap": 40960,
+    "yarn": true,
+    "parser": "hermes"
+  },
+  {
+    "repo": "Qwen/Qwen3-14B",
+    "kind": "text",
+    "arch": "Qwen3ForCausalLM",
+    "cap": 40960,
+    "yarn": true,
+    "parser": "hermes"
+  },
+  {
+    "repo": "Qwen/Qwen3-30B-A3B",
+    "kind": "text",
+    "arch": "Qwen3MoeForCausalLM",
+    "cap": 40960,
+    "yarn": true,
+    "parser": "hermes"
+  },
+  {
+    "repo": "Qwen/Qwen3-32B",
+    "kind": "text",
+    "arch": "Qwen3ForCausalLM",
+    "cap": 40960,
+    "yarn": true,
+    "parser": "hermes"
+  },
+  {
+    "repo": "Qwen/Qwen3-4B-Instruct-2507",
+    "kind": "text",
+    "arch": "Qwen3ForCausalLM",
+    "cap": 262144,
+    "yarn": false,
+    "parser": "hermes"
+  },
+  {
+    "repo": "Qwen/Qwen3-4B-Thinking-2507",
+    "kind": "text",
+    "arch": "Qwen3ForCausalLM",
+    "cap": 262144,
+    "yarn": false,
+    "parser": ""
+  },
+  {
+    "repo": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "kind": "text",
+    "arch": "Qwen3MoeForCausalLM",
+    "cap": 262144,
+    "yarn": false,
+    "parser": "hermes"
+  },
+  {
+    "repo": "Qwen/Qwen3-30B-A3B-Thinking-2507",
+    "kind": "text",
+    "arch": "Qwen3MoeForCausalLM",
+    "cap": 262144,
+    "yarn": false,
+    "parser": ""
+  },
+  {
+    "repo": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+    "kind": "text",
+    "arch": "Qwen3MoeForCausalLM",
+    "cap": 262144,
+    "yarn": false,
+    "parser": "qwen3_coder"
+  },
+  {
+    "repo": "Qwen/Qwen3.5-0.8B",
+    "kind": "text",
+    "arch": "Qwen3_5ForConditionalGeneration",
+    "cap": 262144,
+    "yarn": false,
+    "parser": "qwen3_coder"
+  },
+  {
+    "repo": "Qwen/Qwen3.5-2B",
+    "kind": "text",
+    "arch": "Qwen3_5ForConditionalGeneration",
+    "cap": 262144,
+    "yarn": false,
+    "parser": "qwen3_coder"
+  },
+  {
+    "repo": "Qwen/Qwen3.5-4B",
+    "kind": "text",
+    "arch": "Qwen3_5ForConditionalGeneration",
+    "cap": 262144,
+    "yarn": false,
+    "parser": "qwen3_coder"
+  },
+  {
+    "repo": "Qwen/Qwen3.5-9B",
+    "kind": "text",
+    "arch": "Qwen3_5ForConditionalGeneration",
+    "cap": 262144,
+    "yarn": false,
+    "parser": "qwen3_coder"
+  },
+  {
+    "repo": "Qwen/Qwen3.5-27B",
+    "kind": "text",
+    "arch": "Qwen3_5ForConditionalGeneration",
+    "cap": 262144,
+    "yarn": false,
+    "parser": "qwen3_coder"
+  },
+  {
+    "repo": "Qwen/Qwen3.5-35B-A3B",
+    "kind": "text",
+    "arch": "Qwen3_5MoeForConditionalGeneration",
+    "cap": 262144,
+    "yarn": false,
+    "parser": "qwen3_coder"
+  },
+  {
+    "repo": "Qwen/Qwen4-35B-A3B",
+    "kind": "text",
+    "arch": "Qwen4MoeForConditionalGeneration",
+    "cap": 1048576,
+    "yarn": false,
+    "parser": "qwen4"
+  },
+  {
+    "repo": "Qwen/QwQ-32B",
+    "kind": "text",
+    "arch": "Qwen2ForCausalLM",
+    "cap": 40960,
+    "yarn": false,
+    "parser": ""
+  },
+  {
+    "repo": "Qwen/Qwen3.6-27B",
+    "kind": "text",
+    "arch": "Qwen3_5ForConditionalGeneration",
+    "cap": 262144,
+    "yarn": false,
+    "parser": "qwen3_coder"
+  },
+  {
+    "repo": "Qwen/Qwen3.6-35B-A3B",
+    "kind": "text",
+    "arch": "Qwen3_5MoeForConditionalGeneration",
+    "cap": 262144,
+    "yarn": false,
+    "parser": "qwen3_coder"
+  },
+  {
+    "repo": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+    "kind": "text",
+    "arch": "Qwen2ForCausalLM",
+    "cap": 131072,
+    "yarn": false,
+    "parser": ""
+  },
+  {
+    "repo": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+    "kind": "text",
+    "arch": "Qwen2ForCausalLM",
+    "cap": 131072,
+    "yarn": false,
+    "parser": ""
+  },
+  {
+    "repo": "deepseek-ai/DeepSeek-R1-Distill-Qwen-14B",
+    "kind": "text",
+    "arch": "Qwen2ForCausalLM",
+    "cap": 131072,
+    "yarn": false,
+    "parser": ""
+  },
+  {
+    "repo": "deepseek-ai/DeepSeek-R1-Distill-Qwen-32B",
+    "kind": "text",
+    "arch": "Qwen2ForCausalLM",
+    "cap": 131072,
+    "yarn": false,
+    "parser": ""
+  },
+  {
+    "repo": "deepseek-ai/DeepSeek-R1-Distill-Llama-8B",
+    "kind": "text",
+    "arch": "LlamaForCausalLM",
+    "cap": 131072,
+    "yarn": false,
+    "parser": ""
+  },
+  {
+    "repo": "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B",
+    "kind": "text",
+    "arch": "Qwen3ForCausalLM",
+    "cap": 131072,
+    "yarn": false,
+    "parser": ""
+  },
+  {
+    "repo": "deepseek-ai/deepseek-coder-1.3b-instruct",
+    "kind": "text",
+    "arch": "LlamaForCausalLM",
+    "cap": 16384,
+    "yarn": false,
+    "parser": ""
+  },
+  {
+    "repo": "deepseek-ai/deepseek-coder-6.7b-instruct",
+    "kind": "text",
+    "arch": "LlamaForCausalLM",
+    "cap": 16384,
+    "yarn": false,
+    "parser": ""
+  },
+  {
+    "repo": "microsoft/Phi-3-mini-4k-instruct",
+    "kind": "text",
+    "arch": "Phi3ForCausalLM",
+    "cap": 4096,
+    "yarn": false,
+    "parser": ""
+  },
+  {
+    "repo": "microsoft/Phi-3-mini-128k-instruct",
+    "kind": "text",
+    "arch": "Phi3ForCausalLM",
+    "cap": 131072,
+    "yarn": false,
+    "parser": ""
+  },
+  {
+    "repo": "microsoft/Phi-3.5-mini-instruct",
+    "kind": "text",
+    "arch": "Phi3ForCausalLM",
+    "cap": 131072,
+    "yarn": false,
+    "parser": ""
+  },
+  {
+    "repo": "microsoft/Phi-4-mini-instruct",
+    "kind": "text",
+    "arch": "Phi3ForCausalLM",
+    "cap": 131072,
+    "yarn": false,
+    "parser": ""
+  },
+  {
+    "repo": "microsoft/phi-4",
+    "kind": "text",
+    "arch": "Phi3ForCausalLM",
+    "cap": 16384,
+    "yarn": false,
+    "parser": ""
+  },
+  {
+    "repo": "microsoft/Phi-4-mini-reasoning",
+    "kind": "text",
+    "arch": "Phi3ForCausalLM",
+    "cap": 131072,
+    "yarn": false,
+    "parser": ""
+  },
+  {
+    "repo": "microsoft/Phi-4-reasoning",
+    "kind": "text",
+    "arch": "Phi3ForCausalLM",
+    "cap": 32768,
+    "yarn": false,
+    "parser": ""
+  },
+  {
+    "repo": "mistralai/Mistral-7B-Instruct-v0.3",
+    "kind": "text",
+    "arch": "MistralForCausalLM",
+    "cap": 32768,
+    "yarn": false,
+    "parser": ""
+  },
+  {
+    "repo": "mistralai/Mistral-Nemo-Instruct-2407",
+    "kind": "text",
+    "arch": "MistralForCausalLM",
+    "cap": 131072,
+    "yarn": false,
+    "parser": ""
+  },
+  {
+    "repo": "mistralai/Ministral-8B-Instruct-2410",
+    "kind": "text",
+    "arch": "MistralForCausalLM",
+    "cap": 32768,
+    "yarn": false,
+    "parser": ""
+  },
+  {
+    "repo": "mistralai/Mistral-Small-24B-Instruct-2501",
+    "kind": "text",
+    "arch": "MistralForCausalLM",
+    "cap": 32768,
+    "yarn": false,
+    "parser": ""
+  },
+  {
+    "repo": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "kind": "text",
+    "arch": "LlamaForCausalLM",
+    "cap": 8192,
+    "yarn": false,
+    "parser": ""
+  },
+  {
+    "repo": "HuggingFaceTB/SmolLM2-360M-Instruct",
+    "kind": "text",
+    "arch": "LlamaForCausalLM",
+    "cap": 8192,
+    "yarn": false,
+    "parser": ""
+  },
+  {
+    "repo": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+    "kind": "text",
+    "arch": "LlamaForCausalLM",
+    "cap": 8192,
+    "yarn": false,
+    "parser": ""
+  },
+  {
+    "repo": "HuggingFaceTB/SmolLM3-3B",
+    "kind": "text",
+    "arch": "SmolLM3ForCausalLM",
+    "cap": 65536,
+    "yarn": false,
+    "parser": ""
+  },
+  {
+    "repo": "ibm-granite/granite-3.3-2b-instruct",
+    "kind": "text",
+    "arch": "GraniteForCausalLM",
+    "cap": 131072,
+    "yarn": false,
+    "parser": ""
+  },
+  {
+    "repo": "ibm-granite/granite-3.3-8b-instruct",
+    "kind": "text",
+    "arch": "GraniteForCausalLM",
+    "cap": 131072,
+    "yarn": false,
+    "parser": ""
+  },
+  {
+    "repo": "ibm-granite/granite-3.2-2b-instruct",
+    "kind": "text",
+    "arch": "GraniteForCausalLM",
+    "cap": 131072,
+    "yarn": false,
+    "parser": ""
+  },
+  {
+    "repo": "ibm-granite/granite-3.2-8b-instruct",
+    "kind": "text",
+    "arch": "GraniteForCausalLM",
+    "cap": 131072,
+    "yarn": false,
+    "parser": ""
+  },
+  {
+    "repo": "ibm-granite/granite-4.0-h-micro",
+    "kind": "text",
+    "arch": "GraniteMoeHybridForCausalLM",
+    "cap": 131072,
+    "yarn": false,
+    "parser": ""
+  },
+  {
+    "repo": "ibm-granite/granite-4.0-h-tiny",
+    "kind": "text",
+    "arch": "GraniteMoeHybridForCausalLM",
+    "cap": 131072,
+    "yarn": false,
+    "parser": ""
+  },
+  {
+    "repo": "allenai/OLMo-2-0425-1B-Instruct",
+    "kind": "text",
+    "arch": "Olmo2ForCausalLM",
+    "cap": 4096,
+    "yarn": false,
+    "parser": ""
+  },
+  {
+    "repo": "allenai/OLMo-2-1124-7B-Instruct",
+    "kind": "text",
+    "arch": "Olmo2ForCausalLM",
+    "cap": 4096,
+    "yarn": false,
+    "parser": ""
+  },
+  {
+    "repo": "allenai/Olmo-3-7B-Instruct",
+    "kind": "text",
+    "arch": "Olmo3ForCausalLM",
+    "cap": 65536,
+    "yarn": false,
+    "parser": ""
+  },
+  {
+    "repo": "nvidia/Llama-3.1-Nemotron-Nano-8B-v1",
+    "kind": "text",
+    "arch": "LlamaForCausalLM",
+    "cap": 131072,
+    "yarn": false,
+    "parser": ""
+  },
+  {
+    "repo": "nvidia/Nemotron-Mini-4B-Instruct",
+    "kind": "text",
+    "arch": "NemotronForCausalLM",
+    "cap": 4096,
+    "yarn": false,
+    "parser": ""
+  },
+  {
+    "repo": "google/gemma-4-E2B-it",
+    "kind": "text",
+    "arch": "Gemma4ForConditionalGeneration",
+    "cap": 131072,
+    "yarn": false,
+    "parser": ""
+  },
+  {
+    "repo": "google/gemma-4-E4B-it",
+    "kind": "text",
+    "arch": "Gemma4ForConditionalGeneration",
+    "cap": 131072,
+    "yarn": false,
+    "parser": ""
+  },
+  {
+    "repo": "google/gemma-4-26B-A4B-it",
+    "kind": "text",
+    "arch": "Gemma4ForConditionalGeneration",
+    "cap": 262144,
+    "yarn": false,
+    "parser": ""
+  },
+  {
+    "repo": "google/gemma-4-31B-it",
+    "kind": "text",
+    "arch": "Gemma4ForConditionalGeneration",
+    "cap": 262144,
+    "yarn": false,
+    "parser": ""
+  },
+  {
+    "repo": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+    "kind": "text",
+    "arch": "LlamaForCausalLM",
+    "cap": 2048,
+    "yarn": false,
+    "parser": ""
+  },
+  {
+    "repo": "01-ai/Yi-1.5-6B-Chat",
+    "kind": "text",
+    "arch": "LlamaForCausalLM",
+    "cap": 4096,
+    "yarn": false,
+    "parser": ""
+  },
+  {
+    "repo": "01-ai/Yi-1.5-9B-Chat",
+    "kind": "text",
+    "arch": "LlamaForCausalLM",
+    "cap": 4096,
+    "yarn": false,
+    "parser": ""
+  },
+  {
+    "repo": "NousResearch/Hermes-3-Llama-3.1-8B",
+    "kind": "text",
+    "arch": "LlamaForCausalLM",
+    "cap": 131072,
+    "yarn": false,
+    "parser": ""
+  },
+  {
+    "repo": "Wan-AI/Wan2.1-T2V-1.3B-Diffusers",
+    "kind": "video",
+    "arch": "WanPipeline"
+  },
+  {
+    "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+    "kind": "video",
+    "arch": "WanPipeline"
+  },
+  {
+    "repo": "THUDM/CogVideoX-2b",
+    "kind": "video",
+    "arch": "CogVideoXPipeline"
+  },
+  {
+    "repo": "THUDM/CogVideoX-5b",
+    "kind": "video",
+    "arch": "CogVideoXPipeline"
+  },
+  {
+    "repo": "Lightricks/LTX-Video",
+    "kind": "video",
+    "arch": "LTXPipeline"
+  },
+  {
+    "repo": "stabilityai/stable-diffusion-xl-base-1.0",
+    "kind": "image",
+    "arch": "StableDiffusionXLPipeline"
+  },
+  {
+    "repo": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+    "kind": "image",
+    "arch": "StableDiffusionPipeline"
+  },
+  {
+    "repo": "stabilityai/sdxl-turbo",
+    "kind": "image",
+    "arch": "StableDiffusionXLPipeline"
+  },
+  {
+    "repo": "stabilityai/sd-turbo",
+    "kind": "image",
+    "arch": "StableDiffusionPipeline"
+  },
+  {
+    "repo": "playgroundai/playground-v2.5-1024px-aesthetic",
+    "kind": "image",
+    "arch": "StableDiffusionXLPipeline"
+  },
+  {
+    "repo": "segmind/SSD-1B",
+    "kind": "image",
+    "arch": "StableDiffusionXLPipeline"
+  },
+  {
+    "repo": "Tongyi-MAI/Z-Image-Turbo",
+    "kind": "image",
+    "arch": "ZImagePipeline"
+  },
+  {
+    "repo": "PixArt-alpha/PixArt-XL-2-1024-MS",
+    "kind": "image",
+    "arch": "PixArtAlphaPipeline"
+  },
+  {
+    "repo": "PixArt-alpha/PixArt-Sigma-XL-2-1024-MS",
+    "kind": "image",
+    "arch": "PixArtSigmaPipeline"
+  }
+]

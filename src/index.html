@@ -1,0 +1,205 @@
+<!doctype html><html lang="tr"><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c1017;color:#eef3fb;font:14px 'Segoe UI',sans-serif;--line:#27303e;--dim:#9baabd;--mint:#5de2bc;color-scheme:dark}header,footer,.row,.tabs{display:flex;align-items:center;gap:12px}header{height:72px;padding:0 28px;border-bottom:1px solid var(--line);background:#111720}b{font-weight:600}header b{font-size:19px;letter-spacing:-.4px}small,label,.muted{color:var(--dim);font-size:13px}.tag{font:11px Consolas;letter-spacing:1px;border:1px solid #354156;border-radius:6px;padding:4px 7px;color:#b9c9de}.right{margin-left:auto}main{display:grid;grid-template-columns:340px minmax(0,1fr);gap:20px;padding:20px 26px;height:calc(100vh - 72px);max-width:1540px;margin:auto}aside,article,.box{border:1px solid var(--line);background:#131a24;border-radius:15px;min-height:0}aside{padding:20px;overflow:auto}section{min-width:0;display:grid;grid-template-rows:auto 1fr;gap:16px;min-height:0}.box{background:linear-gradient(110deg,#142730,#131b29);padding:20px 23px;position:relative;overflow:hidden}.box svg{position:absolute;right:0;top:0;opacity:.32;pointer-events:none}h2{font-size:16px;margin:0}h1{margin:7px 0;font-size:24px;font-weight:600;overflow-wrap:anywhere}label{display:block;margin:14px 0 6px}button,input,select,textarea{font:inherit;border:1px solid #323f51;border-radius:8px;background:#0d131d;color:inherit;padding:10px 11px;min-width:0}input:not([type=checkbox]),select,textarea{width:100%}input[type=checkbox]{accent-color:var(--mint);margin:0 7px 0 0;vertical-align:-2px}button{cursor:pointer;font-weight:600;background:#1c2634}button:hover:not(:disabled){border-color:var(--mint);color:var(--mint)}input:focus,textarea:focus,select:focus{outline:1px solid var(--mint)}button:disabled{opacity:.45;cursor:default}.link{padding:0;background:none;border:0;color:var(--mint);font-size:13px}.cta{background:var(--mint);border:0;color:#08231c;width:100%;margin-top:16px;padding:13px}.cta:hover:not(:disabled){color:#071716;background:#99f5d9}.halt{background:#ffad9c}hr{border:none;border-top:1px solid var(--line);margin:17px 0}.row>*{flex:1}.row button{flex:0 0 auto}article{display:flex;flex-direction:column;overflow:hidden}.tabs{border-bottom:1px solid var(--line);padding:0 18px;gap:18px}.tabs button{border-radius:0;border:0;background:none;padding:16px 1px;color:var(--dim)}.tabs .on{border-bottom:2px solid var(--mint);color:var(--mint)}#logs,#messages{overflow:auto;flex:1;min-height:0;padding:16px 20px;overflow-wrap:anywhere;white-space:pre-wrap}#logs{font:13px/1.75 Consolas,monospace;color:#cad5e4}time{color:#778aa5;padding-right:13px}.good{color:var(--mint)}.bad{color:#ffab98}footer{padding:12px 16px;border-top:1px solid var(--line)}#chat{flex:1;display:flex;flex-direction:column;min-height:0}#messages p{padding:12px 14px;background:#202d3e;border-radius:10px;margin:0 0 12px;line-height:1.55}#messages .mine{margin-left:10%;background:#193532}textarea{resize:none;height:70px}#status{color:var(--mint);font-weight:600}#info{font-size:12px;line-height:1.55;margin:12px 0 0}.box .row{position:relative;gap:20px}.box .row span{flex:0 0 auto}#ref{margin-top:10px}fieldset{border:0;margin:0;padding:0;min-width:0}[hidden]{display:none!important}::-webkit-scrollbar{width:7px}::-webkit-scrollbar-thumb{background:#364359;border-radius:8px}@media(max-width:980px){main{grid-template-columns:303px minmax(0,1fr);padding:14px;gap:12px}.tabs{gap:12px}}
+
+#hint{font-size:12px;line-height:1.4;color:#b9c9de;margin-top:7px}
+#hint.warn{color:#ffbe92}#studio{padding:18px 22px;overflow:auto;flex:1}#studio textarea{height:96px}
+#studio small{line-height:1.6}#studio button{margin-top:12px}#studio .row>div{min-width:0}
+#outputs{margin-top:14px}#search{font-size:12px}#preset{max-width:100%}
+#start{position:sticky;bottom:0;z-index:1;box-shadow:0 4px 12px #10162099}
+#config{width:100%;max-width:100%}aside{min-width:0}.tabs{gap:14px}
+</style>
+<header><svg width="34" height="36" viewBox="0 0 34 36"><path d="M2 10 17 2 32 10 17 18Z" fill="#5de2bc"/><path d="m2 17 15 8 15-8M2 24l15 8 15-8" stroke="#5de2bc" stroke-width="3.5" fill="none"/></svg><b>Kaggle AI Studio</b><span class="tag">0.2 PREVIEW</span><small class="right" id="account">Hesap bağlı değil</small></header>
+<main><aside><fieldset id="config"><div class="row"><h2>Kaggle hesabı</h2><button class="link" id="settings">Token al ↗</button></div>
+<label for="key">API tokeni</label><div class="row"><input id="key" type="password" autocomplete="off" placeholder="KGAT_…"><button id="check" disabled>Doğrula</button></div>
+<div class="row"><label><input id="save" type="checkbox">Bu bilgisayarda hatırla</label><button hidden class="link" id="forget">Unut</button></div>
+<hr><h2>Çalıştırma ayarları</h2>
+<label>Hızlandırıcı</label><select id="acc"><option value="NvidiaTeslaT4">GPU · NVIDIA T4 × 2</option><option value="NvidiaL4">GPU · NVIDIA L4</option><option value="TpuV5E8">TPU · v5e-8</option><option value="TpuV6E8">TPU · v6e-8</option></select>
+<label>Görev</label><select id="kind"><option value="text">Sohbet ve kod</option><option value="video">Metinden video</option><option value="image">Metinden görsel</option></select>
+<label id="count">Model</label><div class="row"><input type="search" id="filter" placeholder="Model ara…" maxlength="96"><button id="search" title="Aramayı Hugging Face'e gönder">HF ara ↗</button></div>
+<select id="preset" style="margin-top:6px"></select><div id="hint"></div><div id="textOpts">
+<div id="custom" hidden><label>Model kimliği</label><input id="repo" placeholder="kuruluş/model"><label>Araç ayrıştırıcı</label><select id="parser"><option value="">Kapalı</option><option>hermes</option><option>qwen4</option><option>qwen3_coder</option></select></div>
+<label>Bağlam uzunluğu</label><select id="context"><option value="2048">2K · 2048</option><option value="4096">4K · 4096</option><option value="8192" selected>8K · 8192</option><option value="16384">16K · 16384</option><option value="32768">32K · 32768</option><option value="65536">64K · 65536</option><option value="131072">128K · 131072</option></select>
+<label><input type="checkbox" id="auto">Hazır olunca Claude Code'u aç</label>
+</div></fieldset>
+<button class="cta" id="start" disabled>▶　Oturumu başlat</button>
+<p class="muted" id="info">Özel Kaggle çalışması en fazla 2 saat kota kullanır. İstekler geçici Cloudflare tünelinden şifreli iletilir ve Kaggle'da işlenir.</p><button class="link" id="ref" hidden>Kaggle'da görüntüle / durdur ↗</button><button class="link" id="outputs">Çıktı klasörünü aç ↗</button></aside>
+<section><div class="box"><svg width="224" height="140" viewBox="0 0 224 140"><defs><pattern id="dots" width="13" height="13" patternUnits="userSpaceOnUse"><circle r="1.4" cx="4" cy="4" fill="#66e5c2"/></pattern></defs><path fill="url(#dots)" d="M0 0H224V140H155Z"/></svg>
+<div id="status">●　Başlatılıyor</div><h1 id="title"></h1><div class="row muted"><span id="device"></span><span id="ctx"></span></div></div>
+<article><div class="tabs"><button id="lt" class="on">Canlı günlük</button><button id="mt" hidden>Üretim</button><button id="ct">Sohbet</button><button id="claude" class="right" disabled>Claude Code ↗</button><button id="clear">Temizle</button></div>
+<div id="logs"></div>
+<div id="studio" hidden><fieldset id="params">
+<h2 id="task"></h2>
+<label>Üretim komutu</label>
+<textarea id="positive" maxlength="2000" placeholder="Örn. A sailboat passing a lighthouse at sunrise, soft golden reflections, slow camera pan"></textarea>
+<div class="row"><div><label>Çözünürlük</label><select id="size"></select></div><div id="duration"><label>Kare sayısı</label><select id="frames"></select></div></div>
+<div class="row"><div><label>Adım</label><input id="steps" type="number" min="1" max="80" value="25"></div><div><label>Tohum</label><input id="seed" type="number" min="0" max="2147483647" value="42"></div></div>
+<p><small>Komutunuz özel Kaggle betiğinde saklanır. Hassas bilgi girmeyin. Model her çalışmada yeniden indirilir. İlk deneme için düşük çözünürlük ve az kare seçin.</small></p>
+</fieldset></div><div id="chat" hidden><details style="padding:10px 18px;border-bottom:1px solid var(--line)"><summary style="cursor:pointer;color:var(--dim)">Sohbet ayarları</summary>
+<label>Sistem talimatı</label><textarea id="system" placeholder="Örn. Yanıtları Türkçe ver ve kodu açıkla."></textarea>
+<div class="row"><label>En fazla yanıt tokeni</label><select id="limit"><option>256</option><option>512</option><option selected>1024</option><option>2048</option><option>4096</option></select></div></details><div id="messages"></div><footer><textarea id="prompt" placeholder="Model hazır olduğunda mesaj yazın. Yeni satır için Shift + Enter" disabled></textarea><button id="send" disabled>Gönder</button></footer></div>
+<footer><small>Haftalık kullanım</small><b class="right">GPU</b><small id="gpu">—</small><b>TPU</b><small id="tpu">—</small></footer></article></section></main>
+<script>
+const $=id=>document.getElementById(id), post=(action,data={})=>window.ipc.postMessage(JSON.stringify({action,...data}))
+let busy=false,ready=false,saved=false,url='',active=false,sending=false
+let models=[],extra=[]
+const selected=()=>models.find(m=>m.repo===$('preset').value)
+const mode=()=>$('kind').value
+function config(){
+ const m=selected(), repo=m?.repo||$('preset').value||$('repo').value.trim(), parser=m?m.parser||'':$('parser').value
+ return {repo,parser,limit:+$('limit').value,acc:$('acc').value,context:+$('context').value,auto:mode()==='text'&&$('auto').checked,save:$('save').checked,token:$('key').value.trim(),prompt:$('positive').value,steps:+$('steps').value,seed:+$('seed').value,frames:+$('frames').value,size:$('size').value}
+}
+function fill(want){
+ const text=mode()==='text', q=$('filter').value.trim().toLowerCase()
+ const list=models.filter(m=>m.kind===mode()&&m.repo.toLowerCase().includes(q))
+ $('search').hidden=!text
+ $('count').textContent='Model · '+list.length+' hazır seçenek'
+ const select=$('preset');select.replaceChildren()
+ for(const m of list)select.add(new Option(m.repo,m.repo))
+ if(text){
+  for(const id of extra)if(!models.some(m=>m.repo===id))select.add(new Option('HF · '+id,id))
+  select.add(new Option('Özel Hugging Face modeli',''))
+ }
+ if([...select.options].some(o=>o.value===want))select.value=want
+ if(!select.options.length)select.add(new Option('Sonuç bulunamadı',''))
+ setup()
+}
+function setup(){
+ const m=selected(),video=mode()==='video',text=mode()==='text'
+ $('textOpts').hidden=!text;$('ct').hidden=$('claude').hidden=!text
+ $('mt').hidden=text;$('duration').hidden=!video
+ $('task').textContent=video?'Metinden video · MP4':'Metinden görsel · PNG'
+ $('info').textContent=text?'Özel Kaggle çalışması en fazla 2 saat kota kullanır. İstekler geçici Cloudflare tünelinden şifreli iletilir ve Kaggle’da işlenir.':'Tek seferlik GPU işi en fazla 2 saat kota kullanır. Çıktı tamamlanınca bilgisayara indirilir.'
+ for(const o of $('acc').options)o.disabled=!text&&o.value.startsWith('Tpu')
+ if(!text&&$('acc').value.startsWith('Tpu'))$('acc').value='NvidiaTeslaT4'
+ const resolutions={WanPipeline:['576x320','832x480','480x832'],CogVideoXPipeline:['720x480'],LTXPipeline:['512x320','768x512']}
+ const sizes=resolutions[m?.arch]||['512x512','768x768','1024x1024']
+ $('size').replaceChildren(...sizes.map(v=>new Option(v,v)))
+ $('frames').replaceChildren(...(m?.arch==='CogVideoXPipeline'?[17,33,49]:[17,33,49,81]).map(v=>new Option(v,v)))
+ $('steps').value=/z-image-turbo/i.test(m?.repo)?9:/turbo/i.test(m?.repo)?4:video?30:25
+ const max=m?.yarn?131072:m?.cap||131072
+ for(const o of $('context').options)o.disabled=+o.value>max
+ if(+$('context').value>max)$('context').value=[...$('context').options].filter(o=>!o.disabled).pop().value
+ if(!text)tab('media');else if(!$('studio').hidden)tab(false)
+ summary();controls()
+}
+function summary(){
+ const c=config(),m=selected(),text=mode()==='text'
+ $('custom').hidden=!!m||!text
+ $('title').textContent=c.repo.split('/').pop()||'Özel model'
+ $('ctx').textContent=text?c.context/1024+'K token':mode()==='video'?'MP4 · '+c.frames+' kare':'PNG · '+c.size
+ $('device').textContent=$('acc').selectedOptions[0].text
+ let note=text?(m?'Model sınırı '+m.cap.toLocaleString('tr-TR')+' token.':'Özel model. Bağlam sınırı ve uyumluluk doğrulanmadı.'):'Deneysel · Tek GPU ve CPU belleği kullanılır.'
+ if(text&&m?.yarn&&c.context>32768)note+=' YaRN etkin.'
+ if(text&&c.context>=65536)note+=' Uzun bağlam daha fazla bellek gerektirir.'
+ if(c.acc.startsWith('Nvidia')&&/(?:1[4-9]|[2-9][0-9])B/i.test(c.repo))note+=' Tam ağırlıklar bu GPU belleğine sığmayabilir.'
+ if(/Wan2.2/.test(c.repo))note+=' 5B için L4 önerilir. Bellek yetersiz kalabilir.'
+ $('hint').textContent=note;$('hint').className=note.includes('belle')?'warn':''
+}
+function log(s,style=''){
+ const d=document.createElement('div'),t=document.createElement('time')
+ t.textContent=new Date().toLocaleTimeString('tr-TR')
+ d.className=style;d.append(t,s);$('logs').append(d)
+ if($('logs').children.length>500)$('logs').firstChild.remove()
+ $('logs').scrollTop=$('logs').scrollHeight
+}
+function state(s){$('status').textContent='●　'+s}
+function tab(chat){
+ $('studio').hidden=chat!=='media';$('mt').classList.toggle('on',chat==='media');$('chat').hidden=chat!==true;$('logs').hidden=!!chat
+ $('ct').classList.toggle('on',chat===true);$('lt').classList.toggle('on',!chat)
+ if(chat&&ready)$('prompt').focus()
+}
+function bubble(s,cls=''){
+ const p=document.createElement('p');p.className=cls;p.textContent=s
+ $('messages').append(p);$('messages').scrollTop=$('messages').scrollHeight
+}
+function controls(){
+ $('config').disabled=$('params').disabled=busy
+ $('start').disabled=busy&&!active
+ $('start').classList.toggle('halt',active)
+ $('start').textContent=active?(ready?'■　Oturumu durdur':'■　Beklemeyi bırak'):mode()==='text'?'▶　Oturumu başlat':mode()==='video'?'▶　Video üret':'▶　Görsel üret'
+ $('prompt').disabled=$('claude').disabled=!ready
+ $('send').disabled=!ready||sending
+}
+function receive([kind,s]){
+ switch(kind){
+ case 'catalog':models=JSON.parse(s);fill('Qwen/Qwen2.5-1.5B-Instruct');break
+ case 'results':extra=JSON.parse(s);$('search').disabled=false;if(!busy&&mode()==='text'){fill(extra[0]);log(extra.length+' çevrimiçi sonuç. Uyumluluk doğrulanmadı.')}break
+ case 'sessions':url='https://www.kaggle.com/code';$('ref').hidden=false;break
+ case 'output':log('Dosya indirildi · '+s,'good');state('Çıktı hazır');break
+ case 'prefs':{
+  const c=JSON.parse(s)
+  if(![...$('acc').options].some(o=>o.value===c.acc))break
+  $('kind').value=models.find(m=>m.repo===c.repo)?.kind||'text'
+  for(const id of ['acc','repo','parser','context','limit'])if(c[id])$(id).value=c[id]
+  $('auto').checked=!!c.auto;fill(models.some(m=>m.repo===c.repo)?c.repo:'');break
+ }
+ case 'boot':state('Beklemede');$('check').disabled=false;controls();log('Yerel istemci hazır.','good');log('İlk deneme için küçük bir model seçin. GPU ve TPU erişimi hesabınıza bağlıdır.');post('smoke');break
+ case 'saved':saved=s==='yes';$('forget').hidden=!saved;$('save').checked=saved;$('key').placeholder=saved?'Kayıtlı token':'KGAT_…';if(saved)$('key').value='';break
+ case 'account':$('account').textContent='@'+s;log('Kaggle hesabı doğrulandı.','good');break
+ case 'gpu':case 'tpu':$(kind).textContent=s;break
+ case 'state':state(s);log(s);break
+ case 'ref':url=s;$('ref').hidden=false;log(s);break
+ case 'error':log(s,'bad');state('Hata');tab(false);break
+ case 'log':log(s);break
+ case 'ready':ready=true;controls();state('Model hazır');log('Uçtan uca yanıt doğrulandı.','good');tab(true);break
+ case 'reply':case 'chatError':sending=false;bubble(s,kind==='reply'?'':'bad');controls();break
+ case 'done':if(active&&url)log('Kota için Kaggle sayfasında oturumun bittiğini kontrol edin.');busy=active=ready=sending=false;controls();if(!/Hata|Çıktı hazır/.test($('status').textContent))state('Beklemede');break
+ }
+}
+function begin(action){
+ if(active){
+  if(!ready&&!confirm('Yerel izleme duracak. Kaggle çalışması devam edebilir. Kaggle sayfasından ayrıca durdurun.'))return
+  post('stop');$('start').disabled=true;state('Durduruluyor');if(!ready&&url)post('open',{url});return
+ }
+ const c=config()
+ if(action==='start'&&mode()!=='text'&&(!selected()||!c.prompt.trim())){tab('media');$('positive').focus();$('positive').placeholder='Önce bir model seçin ve üretim komutu girin.';return}
+ if(!c.token&&!saved){log('Kaggle tokeninizi girin.','bad');tab(false);$('key').focus();return}
+ active=action==='start';busy=true;controls();tab(false)
+ if(active){
+  $('messages').replaceChildren();url='';$('ref').hidden=true
+  if(c.acc.startsWith('Tpu')||c.parser==='qwen4')log('Deneysel seçim. Model ve TPU desteği doğrulanmadı.')
+ }
+ post(action,c)
+}
+function requestClose(){
+ if(!busy||confirm('Oturumu kapatmak istiyor musunuz? Kaggle üzerinde çalışmanın durduğunu ayrıca kontrol edin.')){
+  if(active&&!ready&&url)post('open',{url})
+  post('exit')
+ }
+}
+$('kind').onchange=()=>{extra=[];$('filter').value='';fill()}
+$('filter').oninput=()=>{extra=[];fill()}
+$('search').onclick=()=>{if($('filter').value.trim().length<2){$('filter').focus();log('Arama için en az iki karakter girin.');return}$('search').disabled=true;post('search',{query:$('filter').value})}
+$('preset').onchange=setup
+$('mt').onclick=()=>tab('media')
+$('outputs').onclick=()=>post('outputs')
+$('params').oninput=$('config').oninput=summary
+$('settings').onclick=()=>post('open',{url:'https://www.kaggle.com/settings/api'})
+$('ref').onclick=()=>post('open',{url})
+$('check').onclick=()=>begin('check');$('start').onclick=()=>begin('start')
+$('forget').onclick=()=>{post('forget');$('key').value='';$('account').textContent='Hesap bağlı değil'}
+$('claude').onclick=()=>post('claude')
+$('lt').onclick=()=>tab(false);$('ct').onclick=()=>tab(true)
+$('clear').onclick=()=>{if(!$('studio').hidden&&!busy)$('positive').value='';else if($('chat').hidden)$('logs').replaceChildren();else if(!sending){$('messages').replaceChildren();post('clear')}}
+$('send').onclick=()=>{const text=$('prompt').value.trim();if(!text||!ready||sending)return;sending=true;controls();bubble(text,'mine');$('prompt').value='';post('chat',{text,limit:+$('limit').value,system:$('system').value})}
+$('prompt').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('send').click()}}
+function smokeCatalog(){
+ function expect(ok){if(!ok)throw new Error('Catalog test failed')}
+ expect(models.length>=90)
+ $('kind').value='video';fill('Wan-AI/Wan2.2-TI2V-5B-Diffusers')
+ expect(! $('studio').hidden&&config().size==='576x320'&&config().frames===17&&config().repo.includes('2.2'))
+ $('kind').value='image';fill()
+ expect(config().size==='512x512')
+ $('kind').value='text';fill('Qwen/Qwen3-4B-Instruct-2507')
+ for(const n of [65536,131072]){
+  $('context').value=n
+  expect(!$('context').selectedOptions[0].disabled&&config().context===n)
+ }
+ fill('Qwen/Qwen2.5-1.5B-Instruct')
+ expect(config().context===32768)
+ post('exit')
+}
+summary();post('loaded')
+</script></html>

@@ -1,0 +1,15 @@
+[package]
+name = "KaggleAIStudio"
+version = "0.2.0"
+edition = "2021"
+license = "MIT"
+
+[dependencies]
+tao = "0.34"
+wry = "0.53"
+serde_json = "1"
+tempfile = "3"
+
+[profile.release]
+strip = true
+opt-level = 1
